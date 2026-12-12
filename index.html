@@ -135,7 +135,6 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #3ddce0,inset 0 0 16px rg
   <div class="row">
     <button id="specPrev">◀ Prev</button>
     <button id="specNext">Next ▶</button>
-    <button class="primary" id="specSkip" style="margin-top:0;width:auto;padding:10px 16px">Results</button>
   </div>
   <div class="help" style="margin-top:8px">Watch remaining cars until they finish. ← → switch camera · Enter skip</div>
 </div></div>
@@ -253,6 +252,39 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #3ddce0,inset 0 0 16px rg
   <h2>🎡 CRASH OUTCOME</h2>
   <canvas id="wheelCv" width="300" height="300" style="width:min(300px,70vw);height:auto;display:block;margin:0 auto"></canvas>
 </div></div>
+<div id="tree" class="overlay hidden"><div class="card" style="width:min(520px,94vw);text-align:center">
+  <h2>🎄 CHRISTMAS TREE</h2>
+  <div class="help" id="treeInfo"></div>
+  <canvas id="treeCv" width="300" height="340" style="width:min(300px,70vw);height:auto;display:block;margin:8px auto"></canvas>
+  <div class="row" style="flex-wrap:wrap;justify-content:center">
+    <button id="buyLight">Basic lights · 1 🎁</button>
+    <button id="buyOrn">Better decoration · 10 🎁</button>
+    <button id="buyStar">Star · 5000 🎁</button>
+  </div>
+  <button id="treeBack" class="primary" style="margin-top:8px">Back to Hub</button>
+</div></div>
+<div id="snowy" class="overlay hidden"><div class="card" style="width:min(520px,94vw);text-align:center">
+  <h2>⛰️ SNOWY MOUNTAIN</h2>
+  <div class="help" id="snowInfo"></div>
+  <canvas id="snowCv" width="480" height="320" style="width:100%;height:auto;display:block;border-radius:8px;cursor:pointer"></canvas>
+  <button id="snowBack" class="primary" style="margin-top:8px">Back to Hub</button>
+</div></div>
+<div id="xmasBar" class="hidden" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:45;width:min(420px,92vw);background:rgba(10,20,40,.92);border:2px solid #e53935;border-radius:12px;padding:10px 14px;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.4)">
+  <div id="xmasBarText" style="font-weight:800;font-size:14px;margin-bottom:6px"></div>
+  <div style="height:12px;background:#1e2a3a;border-radius:6px;overflow:hidden"><div id="xmasBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#e53935,#43a047);transition:width .6s"></div></div>
+  <button id="xmasEventBtn" class="primary" style="margin-top:8px;width:100%">🎄 Christmas Event</button>
+</div>
+<div id="xmasPoster" class="overlay hidden"><div class="card" style="width:min(400px,92vw);text-align:center;background:linear-gradient(180deg,#0b1d3a,#1b5e20)">
+  <div style="font-size:12px;letter-spacing:3px;color:#ffe08a">APEX RUSH · 27.0.0</div>
+  <h2 style="color:#ffe08a">🎄 Christmas Event!</h2>
+  <canvas id="posterCv" width="300" height="340" style="width:min(220px,60vw);height:auto;display:block;margin:4px auto"></canvas>
+  <div class="help" style="font-size:13px;text-align:left;line-height:1.6;color:#e8f1ff">
+    • Snowy Mountain: tap hidden snowmen to collect gifts<br>
+    • Christmas Tree: spend gifts to decorate<br>
+    • Finish the tree to unlock the Christmas Snowman car
+  </div>
+  <button id="posterOk" class="primary" style="margin-top:10px">Let's go!</button>
+</div></div>
 <div id="music" class="overlay hidden"><div class="card" style="width:min(560px,94vw)">
   <h2>🎵 MUSIC WORKSHOP</h2>
   <div class="help" style="margin:0 0 8px">30 tracks. Music keeps playing in the background, even during races.</div>
@@ -291,7 +323,6 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #3ddce0,inset 0 0 16px rg
   <div class="row" id="langRow"></div>
   <div class="setrow"><span id="sFpsL">FPS counter</span><button id="fpsToggle" class="tog" aria-label="switch">On</button></div>
   <div class="setrow"><span id="sWheelL">Crash wheel</span><button id="wheelToggle" class="tog" aria-label="switch">On</button></div>
-  <div class="setrow"><span id="sPixL">Pixel GUI</span><button id="pixToggle" class="tog" aria-label="switch">Off</button></div>
   <div class="setrow"><span id="sSndL">Sound FX</span><button id="sndToggle" class="tog" aria-label="switch">On</button></div>
   <div class="setrow"><span id="sMapL">Minimap</span><button id="mapToggle" class="tog" aria-label="switch">On</button></div>
   <div class="setrow"><span id="sLhL">Left-hand controls</span><button id="lhToggle" class="tog" aria-label="switch">Off</button></div>
@@ -317,6 +348,8 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #3ddce0,inset 0 0 16px rg
   <a class="gbtn" href="https://steakdinosour.github.io" target="_blank" rel="noopener">Minecraft Mining Cafe</a>
   <button id="gamesBack" style="width:100%;margin-top:12px">Back</button></div></div>
 <div id="changelog" class="overlay hidden"><div class="card" style="width:min(560px,94vw)"><h2>📜 Change Log</h2>
+  <div class="label">v27.0.0</div><ul style="line-height:1.6;color:#ddd;padding-left:20px"><li>Christmas hub background with snow, trees and a starry sky</li><li>Merry Christmas text and a large live clock at the top of the hub</li><li>Pixel GUI option removed, and the APEX RUSH title removed</li><li>Main entrance moved down, with more space between buildings</li><li>ARCADE label is uppercase and bold</li><li>Crash wheel option in Settings (on by default)</li><li>Breakdown screen now has Spectate race, then a 10-second repair</li><li>Results button removed from the spectate bar</li><li>Christmas Tree Collection replaces the gallery: buy basic lights (1 gift), better decorations (10 gifts), and a star (5000 gifts)</li><li>Snowy Mountain: tap hidden snowmen for gifts. Smaller snowmen are rarer and worth more: 1, 10, 50, and 100 gifts</li><li>Startup notice shows your Christmas tree completion percentage</li><li>Completing the Christmas tree unlocks the Christmas Snowman car</li><li>Christmas Event poster shows once per update, with a progress bar at the top of the hub</li></ul>
+  <div class="label">v26.1.4</div><ul style="line-height:1.6;color:#ddd;padding-left:20px"><li>Christmas hub background with snow, trees and a starry sky</li><li>Merry Christmas text and a large live clock on the hub</li><li>Pixel GUI option removed from Settings</li></ul>
   <div class="label">v26.1.3</div><ul style="line-height:1.6;color:#ddd;padding-left:20px"><li>Breakdown page now has Spectate race and a Repair · 10s option</li><li>After spectating a breakdown, the page returns with the same repair options</li></ul>
   <div class="label">v26.1.2</div><ul style="line-height:1.6;color:#ddd;padding-left:20px"><li>A spinning wheel decides a crash: it lands on EXPLODE (52%) or BREAKDOWN (48%). Turn it off in Settings (Crash wheel)</li></ul>
   <div class="label">v26.1.1</div><ul style="line-height:1.6;color:#ddd;padding-left:20px"><li>Full Traditional Chinese and Japanese translation for menus, buttons, messages, track and achievement names</li><li>Buttons glow cyan when you hover over them</li><li>FPS counter turns green at 60 FPS and above</li></ul>
@@ -517,6 +550,7 @@ function carExtra(i){
   return {ability:ABIL_LIST[i%6], pattern:i%10, sec:Math.floor(i/10)%10};
 }
 const CARS=Array.from({length:500},(_,i)=>({...makeCar(i),...carExtra(i)}));
+CARS[499]={...CARS[499],name:"Christmas Snowman",color:"#ffffff",rarity:"legendary",xmas:true};
 
 /* ---------- Track geometry ---------- */
 function R(t,th){ let r=t.base; for (const [a,k,ph] of t.terms) r+=a*Math.sin(k*th+ph); return r; }
@@ -701,7 +735,7 @@ function defaultGarage(){
     cars:{0:{hp:100,parts:freshParts(),broken:false,recoverAt:null}},
     sel:0, points:{}, best:{}, history:[], ach:new Set(),
     stats:{races:0,wins:0,pads:0,nitro:0,wallHits:0,crashes:0,ducks:0,wrecks:0,credits:0,crates:0,wonTracks:new Set()},
-    lang:"en", fpsOn:true, pixel:false, skipWait:false, revealed:false, sound:true, minimap:true, flight:false, flightOn:true, leftHand:false, details:false, music:{idx:0,vol:0.6,on:false,mode:"all"}, fbBest:0, fbGames:0, arcBest:{break:0,pong:0,snake:0}, hubBg:null
+    lang:"en", fpsOn:true, pixel:false, skipWait:false, revealed:false, sound:true, minimap:true, flight:false, flightOn:true, leftHand:false, details:false, music:{idx:0,vol:0.6,on:false,mode:"all"}, fbBest:0, fbGames:0, gifts:0, tree:{light:0,orn:0,star:0}, arcBest:{break:0,pong:0,snake:0}, hubBg:null
   };
 }
 let garage=defaultGarage();
@@ -1391,6 +1425,165 @@ Object.assign(TX.zh,{"🎡 CRASH OUTCOME":"🎡 碰撞結果","EXPLODE":"爆炸"
 Object.assign(TX.ja,{"👁 Spectate race":"👁 レースを観戦","Repair · 10s":"修理 · 10秒","Repairing":"修理中","Repaired":"修理完了","Go to Workshop":"ワークショップへ","🔧 Your car broke down":"🔧 車が故障しました"});
 Object.assign(TX.ja,{"🎡 CRASH OUTCOME":"🎡 クラッシュ結果","EXPLODE":"爆発","BREAKDOWN":"故障","Crash wheel":"クラッシュホイール"});
 
+/* ---------- Christmas hub background, Merry Christmas text, live clock ---------- */
+function drawXmasBg(){
+  const t=performance.now();
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#0b1d3a"); g.addColorStop(0.65,"#1d3b63"); g.addColorStop(1,"#e8f1ff");
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#ffffff";
+  for(let i=0;i<70;i++){ ctx.globalAlpha=0.35+0.65*Math.abs(Math.sin(t/700+i)); ctx.fillRect((i*127.7)%W,(i*53.3)%(H*0.45),2,2); }
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#f4f8ff"; ctx.beginPath(); ctx.moveTo(0,H*0.84);
+  for(let x=0;x<=W;x+=40) ctx.lineTo(x,H*0.84+Math.sin(x*0.01)*8);
+  ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath(); ctx.fill();
+  const trees=[[0.07,0.2],[0.22,0.15],[0.82,0.17],[0.95,0.22]];
+  trees.forEach(([fx,fh],k)=>{
+    const x=W*fx, base=H*0.84, h=H*fh;
+    ctx.fillStyle="#0f5132";
+    for(let r=0;r<3;r++){ const w=h*(0.5-r*0.13), y=base-h+r*h*0.28; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-w,y+h*0.38); ctx.lineTo(x+w,y+h*0.38); ctx.closePath(); ctx.fill(); }
+    ctx.fillStyle="#6b3f1d"; ctx.fillRect(x-5,base-4,10,h*0.12);
+    const cols=["#ff4d5e","#ffd60a","#3ddce0","#ffffff"];
+    for(let i=0;i<9;i++){ ctx.fillStyle=cols[(i+k)%4]; ctx.globalAlpha=0.6+0.4*Math.sin(t/300+i+k); ctx.beginPath(); ctx.arc(x+Math.sin(i*2.1+k)*h*0.22,base-h*0.8+i*h*0.07,2.6,0,TAU); ctx.fill(); }
+    ctx.globalAlpha=1;
+  });
+  ctx.fillStyle="#ffffff";
+  for(let i=0;i<120;i++){ const x=(i*97.3+t*0.02*(1+i%3))%W, y=(i*61.7+t*0.04*(1+i%2))%H; ctx.globalAlpha=0.7; ctx.beginPath(); ctx.arc(x,y,1.5+(i%3),0,TAU); ctx.fill(); }
+  ctx.globalAlpha=1;
+}
+function drawXmasText(){
+  const d=new Date(), pad=n=>String(n).padStart(2,"0");
+  const time=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  const sm=Math.min(34,W*0.034), big=Math.min(80,W*0.07);
+  ctx.textBaseline="middle";
+  ctx.font=`bold ${sm}px system-ui,sans-serif`; ctx.fillStyle="#ffe08a"; ctx.textAlign="center";
+  ctx.fillText("Merry Christmas 🎄",W/2,H*0.08);
+  ctx.font=`900 ${big}px ui-monospace,Consolas,monospace`; ctx.fillStyle="#ffffff"; ctx.textAlign="center";
+  ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=12;
+  ctx.fillText(time,W/2,H*0.08+sm+big*0.6);
+  ctx.shadowBlur=0; ctx.textAlign="center"; ctx.textBaseline="alphabetic";
+}
+Object.assign(TX.zh,{"Merry Christmas 🎄":"聖誕快樂 🎄"});
+Object.assign(TX.ja,{"Merry Christmas 🎄":"メリークリスマス 🎄"});
+/* ---------- Christmas Tree Collection + Snowy Mountain (gifts) ---------- */
+const TREE_LIGHTS=30, TREE_ORN=20, TREE_SLOTS=TREE_LIGHTS+TREE_ORN+1;
+const SNOW_TYPES=[
+  {v:1,w:0.70,size:34,col:"#ffffff",name:"Snowman"},
+  {v:10,w:0.22,size:24,col:"#b3e5fc",name:"Frost Snowman"},
+  {v:50,w:0.06,size:16,col:"#fff59d",name:"Golden Snowman"},
+  {v:100,w:0.02,size:10,col:"#ff8a80",name:"Rare Snowman"}
+];
+const SNOW={on:false,raf:0,spawn:0,items:[]};
+function ensureXmas(){ garage.gifts=garage.gifts||0; garage.tree=garage.tree||{light:0,orn:0,star:0}; }
+const treeFilled=()=>garage.tree.light+garage.tree.orn+garage.tree.star;
+const treePct=()=>Math.round(treeFilled()/TREE_SLOTS*100);
+function grantSnowmanCar(){ if (!garage.cars[499]) garage.cars[499]={hp:100,parts:freshParts(),broken:false,recoverAt:null}; }
+function xmasNotice(){
+  ensureXmas();
+  const p=treePct(); if (p>=100) grantSnowmanCar();
+  const bar=$("xmasBar");
+  $("xmasBarText").textContent = p>=100 ? "🎄 Christmas tree 100% complete · Snowman car unlocked!" : `🎄 Christmas tree ${p}% complete · 🎁 ${garage.gifts} gifts`;
+  $("xmasBarFill").style.width=p+"%";
+  bar.classList.remove("hidden");
+  setInterval(()=>bar.classList.toggle("hidden", S.mode!=="hub"),200);
+  if (garage.seenXmas!=="27.0.0" && S.mode==="hub"){ garage.seenXmas="27.0.0"; saveGame(); openPoster(); }
+}
+function openPoster(){ renderTree("posterCv"); setMode("xmasPoster"); }
+function buyDeco(kind){
+  ensureXmas();
+  const cost={light:1,orn:10,star:5000}[kind], max={light:TREE_LIGHTS,orn:TREE_ORN,star:1}[kind];
+  if (garage.tree[kind]>=max){ toast("Already decorated","No more slots for this decoration"); return; }
+  if (garage.gifts<cost){ toast("Not enough gifts",`This costs ${cost} 🎁`); return; }
+  garage.gifts-=cost; garage.tree[kind]++;
+  sfx("buy");
+  if (treeFilled()>=TREE_SLOTS){ grantSnowmanCar(); toast("🎄 Tree complete!","Christmas Snowman car unlocked"); }
+  saveGame(); renderTree();
+}
+function drawStar(c,x,y,r){
+  c.beginPath();
+  for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.45:r; c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr); }
+  c.closePath(); c.fill();
+}
+function renderTree(cvId){
+  ensureXmas(); cvId=cvId||"treeCv";
+  $("treeInfo").textContent=`🎁 ${garage.gifts} gifts · Tree ${treePct()}% complete`;
+  const c=$(cvId).getContext("2d"), t=performance.now()/400;
+  c.clearRect(0,0,300,340);
+  c.fillStyle="#6b3f1d"; c.fillRect(135,296,30,34);
+  c.fillStyle="#1b5e20";
+  [[150,38,70],[150,100,100],[150,168,128]].forEach(([x,y,w])=>{ c.beginPath(); c.moveTo(x,y); c.lineTo(x-w,y+90); c.lineTo(x+w,y+90); c.closePath(); c.fill(); });
+  const pos=(i,seed)=>{ const y=62+((i*seed)%230), hw=(y-40)/230*140, u=((i*seed*7)%100)/50-1; return [150+u*hw*0.85,y]; };
+  for(let i=0;i<garage.tree.light;i++){ const [x,y]=pos(i,53); c.globalAlpha=0.55+0.45*Math.sin(t+i); c.fillStyle=["#ffd60a","#ff4d5e","#3ddce0","#ffffff"][i%4]; c.beginPath(); c.arc(x,y,3,0,TAU); c.fill(); }
+  c.globalAlpha=1;
+  for(let i=0;i<garage.tree.orn;i++){ const [x,y]=pos(i,31); c.fillStyle=["#e53935","#ffb300","#1e88e5","#ffffff"][i%4]; c.beginPath(); c.arc(x,y,5,0,TAU); c.fill(); }
+  if (garage.tree.star){ c.fillStyle="#ffd60a"; c.shadowColor="#ffd60a"; c.shadowBlur=14; drawStar(c,150,24,18); c.shadowBlur=0; }
+}
+let treeRaf=0;
+function treeLoop(){
+  if (S.mode!=="tree") return;
+  renderTree();
+  treeRaf=requestAnimationFrame(treeLoop);
+}
+function openTree(){ ensureXmas(); setMode("tree"); cancelAnimationFrame(treeRaf); treeLoop(); }
+function spawnSnowman(){
+  const r=Math.random(); let acc=0, type=SNOW_TYPES[0];
+  for(const ty of SNOW_TYPES){ acc+=ty.w; if (r<acc){ type=ty; break; } }
+  SNOW.items.push({...type, x:50+Math.random()*380, y:200+Math.random()*90, life:1.6});
+}
+function drawSnowy(c){
+  const W2=480,H2=320;
+  const g=c.createLinearGradient(0,0,0,H2); g.addColorStop(0,"#1d3b63"); g.addColorStop(1,"#e8f1ff");
+  c.fillStyle=g; c.fillRect(0,0,W2,H2);
+  const peaks=[[60,200,170],[200,200,220],[360,200,180]];
+  c.fillStyle="#cfd8dc";
+  peaks.forEach(([x,y,h])=>{ c.beginPath(); c.moveTo(x,y); c.lineTo(x-h*0.8,y-h); c.lineTo(x+h*0.8,y-h); c.closePath(); c.fill(); });
+  c.fillStyle="#ffffff";
+  peaks.forEach(([x,y,h])=>{ c.beginPath(); c.moveTo(x,y-h); c.lineTo(x-h*0.22,y-h*0.78); c.lineTo(x+h*0.22,y-h*0.78); c.closePath(); c.fill(); });
+  c.fillStyle="#f4f8ff"; c.fillRect(0,250,W2,70);
+  for(const it of SNOW.items){
+    const pop=Math.min(1,(1.6-it.life)*5)*Math.min(1,it.life*5), s=it.size*pop;
+    c.save(); c.translate(it.x,it.y);
+    c.fillStyle=it.col; c.strokeStyle="#90a4ae"; c.lineWidth=1.5;
+    c.beginPath(); c.arc(0,-s*0.9,s*0.6,0,TAU); c.fill(); c.stroke();
+    c.beginPath(); c.arc(0,0,s,0,TAU); c.fill(); c.stroke();
+    c.fillStyle="#263238"; c.beginPath(); c.arc(-s*0.2,-s*0.95,s*0.08,0,TAU); c.arc(s*0.2,-s*0.95,s*0.08,0,TAU); c.fill();
+    c.restore();
+  }
+}
+function snowLoop(){
+  if (!SNOW.on) return;
+  SNOW.spawn-=1/60; if (SNOW.spawn<=0){ SNOW.spawn=0.8; spawnSnowman(); }
+  SNOW.items.forEach(it=>it.life-=1/60);
+  SNOW.items=SNOW.items.filter(it=>it.life>0);
+  drawSnowy($("snowCv").getContext("2d"));
+  SNOW.raf=requestAnimationFrame(snowLoop);
+}
+function openSnowy(){
+  ensureXmas(); SNOW.items=[]; SNOW.spawn=0; SNOW.on=true;
+  $("snowInfo").textContent=`🎁 ${garage.gifts} gifts · Tap the snowmen before they hide again`;
+  setMode("snowy"); cancelAnimationFrame(SNOW.raf); snowLoop();
+}
+function xmasBind(){
+  $("buyLight").onclick=()=>buyDeco("light");
+  $("buyOrn").onclick=()=>buyDeco("orn");
+  $("buyStar").onclick=()=>buyDeco("star");
+  $("snowCv").addEventListener("click",e=>{
+    const r=$("snowCv").getBoundingClientRect(), x=(e.clientX-r.left)/r.width*480, y=(e.clientY-r.top)/r.height*320;
+    const hit=SNOW.items.find(it=>Math.hypot(it.x-x,it.y-y+it.size*0.4)<it.size*1.2+6);
+    if (!hit) return;
+    SNOW.items=SNOW.items.filter(it=>it!==hit);
+    garage.gifts+=hit.v; sfx("open");
+    $("snowInfo").textContent=`🎁 ${garage.gifts} gifts · You found a ${hit.name} (+${hit.v})`;
+    saveGame();
+  });
+  $("treeBack").onclick=()=>setMode("hub");
+  $("posterOk").onclick=()=>setMode("hub");
+  $("xmasEventBtn").onclick=()=>openPoster();
+  $("snowBack").onclick=()=>{ SNOW.on=false; cancelAnimationFrame(SNOW.raf); setMode("hub"); };
+}
+Object.assign(TX.zh,{"🎄 Christmas Event":"🎄 聖誕活動","CHRISTMAS TREE":"聖誕樹","SNOWY MOUNTAIN":"雪山","🎄 CHRISTMAS TREE":"🎄 聖誕樹收藏","⛰️ SNOWY MOUNTAIN":"⛰️ 雪山","Basic lights · 1 🎁":"基本燈飾 · 1 🎁","Better decoration · 10 🎁":"精美裝飾 · 10 🎁","Star · 5000 🎁":"星星 · 5000 🎁"});
+Object.assign(TX.ja,{"🎄 Christmas Event":"🎄 クリスマスイベント","CHRISTMAS TREE":"クリスマスツリー","SNOWY MOUNTAIN":"スノーマウンテン","🎄 CHRISTMAS TREE":"🎄 クリスマスツリー","⛰️ SNOWY MOUNTAIN":"⛰️ スノーマウンテン","Basic lights · 1 🎁":"基本のライト · 1 🎁","Better decoration · 10 🎁":"いいオーナメント · 10 🎁","Star · 5000 🎁":"スター · 5000 🎁"});
+
 const upgCost=lvl=>Math.round(120*Math.pow(lvl+1,1.3));
 const maxFuel=()=>100+20*garage.up.tank;
 const ownedIds=()=>Object.keys(garage.cars).map(Number).sort((a,b)=>a-b);
@@ -1470,8 +1663,8 @@ function startRace(){
 }
 
 /* ---------- Modes ---------- */
-const OVERLAY_IDS=["welcome","gallery","arcade","flappy","joybreak","joypong","joysnake","shop","settings","games","changelog","entrance","garage","dealer","workshop","music","panel","pause","finish","exploded","brokenOut"];
-const MODE_OVERLAY={welcome:"welcome",gallery:"gallery",arcade:"arcade",flappy:"flappy",joybreak:"joybreak",joypong:"joypong",joysnake:"joysnake",shop:"shop",settings:"settings",games:"games",changelog:"changelog",entrance:"entrance",garage:"garage",dealer:"dealer",workshop:"workshop",music:"music",panel:"panel",paused:"pause",finished:"finish",exploded:"exploded",brokenOut:"brokenOut"};
+const OVERLAY_IDS=["welcome","xmasPoster","tree","snowy","gallery","arcade","flappy","joybreak","joypong","joysnake","shop","settings","games","changelog","entrance","garage","dealer","workshop","music","panel","pause","finish","exploded","brokenOut"];
+const MODE_OVERLAY={welcome:"welcome",xmasPoster:"xmasPoster",tree:"tree",snowy:"snowy",gallery:"gallery",arcade:"arcade",flappy:"flappy",joybreak:"joybreak",joypong:"joypong",joysnake:"joysnake",shop:"shop",settings:"settings",games:"games",changelog:"changelog",entrance:"entrance",garage:"garage",dealer:"dealer",workshop:"workshop",music:"music",panel:"panel",paused:"pause",finished:"finish",exploded:"exploded",brokenOut:"brokenOut"};
 function setMode(m){
   if (m!==S.mode && m==="hub") sfx("close"); else if (m!==S.mode && m!=="race" && m!=="hub" && m!=="spectate") sfx("open");
   S.mode=m;
@@ -1731,14 +1924,18 @@ function starterTick(){
 function showBroken(){
   $("brokenCard").innerHTML=`
     <h2>🔧 Your car broke down</h2>
-    <p class="help" style="font-size:14px">Repair it in 10 seconds, watch the rest of the race, or send it to the Workshop for credits.</p>
-    <button id="brokSpec" class="primary" style="margin-top:8px">👁 Spectate race</button>
-    <button id="brokTen" style="width:100%;margin-top:8px">Repair · 10s</button>
-    <button id="wsB" style="width:100%;margin-top:8px">Go to Workshop</button>
-    <button id="hubB2" style="width:100%;margin-top:8px">Back to Hub</button>`;
+    <p class="help" style="font-size:14px">Watch the rest of the race. Your repair options appear when it ends.</p>
+    <button id="brokSpec" class="primary" style="margin-top:8px">👁 Spectate race</button>`;
   $("brokSpec").onclick=spectateAfterExplosion;
+  setMode("brokenOut");
+}
+function showBrokenRepair(){
+  $("brokenCard").innerHTML=`
+    <h2>🔧 Repair your car</h2>
+    <p class="help" style="font-size:14px">Repair it in 10 seconds to get back on the track.</p>
+    <button id="brokTen" class="primary" style="margin-top:8px">Repair · 10s</button>
+    <button id="hubB2" class="primary" style="margin-top:8px;display:none">Back to Hub</button>`;
   $("brokTen").onclick=()=>{ const r=garage.cars[S.brokenId]; if(!r) return; r.recoverAt=garage.skipWait?0:Date.now()+10000; sfx("open"); brokenTick(); };
-  $("wsB").onclick=openWorkshop;
   $("hubB2").onclick=()=>setMode("hub");
   setMode("brokenOut");
 }
@@ -1746,7 +1943,7 @@ function brokenTick(){
   const r=garage.cars[S.brokenId]; if(!r) return;
   finalizeRecovery();
   const b=$("brokTen"); if(!b) return;
-  if (r.recoverAt==null){ b.textContent="Repaired"; b.disabled=true; saveGame(); return; }
+  if (r.recoverAt==null){ b.textContent="Repaired"; b.disabled=true; const h=$("hubB2"); if(h) h.style.display="block"; saveGame(); return; }
   const left=Math.max(0,Math.ceil((r.recoverAt-Date.now())/1000));
   b.textContent=`Repairing ${left}s`; b.disabled=true;
   setTimeout(brokenTick,250);
@@ -2063,7 +2260,7 @@ function finishRace(){
   garage.history=garage.history.slice(0,10);
   renderFinish();
   if (S.explodedRace){ showRepairChoice(); return; }
-  if (S.brokenRace){ showBroken(); return; }
+  if (S.brokenRace){ showBrokenRepair(); return; }
   setMode("finished");
   saveGame();
 }
@@ -2391,21 +2588,22 @@ function layoutHub(){
   });
   const bw=Math.min(130,W*0.14);
   const bld=[
-    {id:"entrance",x:cx,y:H*0.22,w:Math.min(260,W*0.3),h:70,color:"#37474f",icon:"🚪"},
-    {id:"garage",x:W*0.1,y:H*0.3,w:bw,h:90,color:"#546e7a",icon:"🚘"},
-    {id:"workshop",x:W*0.1,y:H*0.46,w:bw,h:90,color:"#8d6e63",icon:"🔧"},
-    {id:"dealer",x:W*0.9,y:H*0.46,w:bw,h:90,color:"#2e7d32",icon:"🏪"},
-    {id:"ach",x:W*0.9,y:H*0.3,w:bw,h:90,color:"#b28704",icon:"🎖️"},
-    {id:"board",x:W*0.9,y:H*0.62,w:bw,h:90,color:"#5c6bc0",icon:"🏆"},
-    {id:"shop",x:W*0.1,y:H*0.62,w:bw,h:90,color:"#c2185b",icon:"🛒"},
-    {id:"music",x:W*0.9,y:H*0.78,w:bw,h:90,color:"#7b1fa2",icon:"🎵"},
-    {id:"arcade",x:W*0.1,y:H*0.78,w:bw,h:90,color:"#ff3ea5",icon:"🕹️"},
-    {id:"gallery",x:W*0.24,y:H*0.46,w:bw,h:90,color:"#6d4c41",icon:"🖼️"}
+    {id:"entrance",x:cx,y:H*0.32,w:Math.min(260,W*0.3),h:70,color:"#37474f",icon:"🚪"},
+    {id:"garage",x:W*0.1,y:H*0.28,w:bw,h:90,color:"#546e7a",icon:"🚘"},
+    {id:"workshop",x:W*0.1,y:H*0.47,w:bw,h:90,color:"#8d6e63",icon:"🔧"},
+    {id:"dealer",x:W*0.9,y:H*0.47,w:bw,h:90,color:"#2e7d32",icon:"🏪"},
+    {id:"ach",x:W*0.9,y:H*0.28,w:bw,h:90,color:"#b28704",icon:"🎖️"},
+    {id:"board",x:W*0.9,y:H*0.66,w:bw,h:90,color:"#5c6bc0",icon:"🏆"},
+    {id:"shop",x:W*0.1,y:H*0.66,w:bw,h:90,color:"#c2185b",icon:"🛒"},
+    {id:"music",x:W*0.9,y:H*0.85,w:bw,h:90,color:"#7b1fa2",icon:"🎵"},
+    {id:"arcade",x:W*0.1,y:H*0.85,w:bw,h:90,color:"#ff3ea5",icon:"🕹️"},
+    {id:"gallery",x:W*0.24,y:H*0.46,w:bw,h:90,color:"#1b5e20",icon:"🎄"},
+    {id:"snowy",x:W*0.74,y:H*0.46,w:bw,h:90,color:"#90caf9",icon:"⛰️"}
   ];
   const gr={x:cx,y:H*0.9,w:Math.min(W*0.6,700),h:Math.min(H*0.12,100)};
   return {cx,tracks,bld,gr};
 }
-const LBL={gallery:"GALLERY",arcade:"arcade",entrance:"entrance",garage:"garage",workshop:"workshop",dealer:"dealer",ach:"trophy",board:"board",shop:"CAR SHOP",music:"MUSIC WORKSHOP"};
+const LBL={snowy:"SNOWY MOUNTAIN",gallery:"CHRISTMAS TREE",arcade:"ARCADE",entrance:"entrance",garage:"garage",workshop:"workshop",dealer:"dealer",ach:"trophy",board:"board",shop:"CAR SHOP",music:"MUSIC WORKSHOP"};
 function drawBuilding(b){
   const x=b.x-b.w/2, y=b.y-b.h/2;
   ctx.fillStyle=b.color; ctx.fillRect(x,y,b.w,b.h);
@@ -2417,6 +2615,7 @@ function drawBuilding(b){
   ctx.font="28px system-ui,sans-serif"; ctx.fillStyle="#fff";
   ctx.fillText(b.icon,b.x,y+b.h*0.35);
   ctx.font="bold 13px system-ui,sans-serif";
+  ctx.font=b.id==="arcade"?"900 15px system-ui,sans-serif":"bold 13px system-ui,sans-serif";
   ctx.fillText(T(LBL[b.id]),b.x,y+b.h+16);
   if (b.id==="entrance" && garage.revealed){ ctx.fillStyle="#ffd60a"; ctx.font="bold 11px system-ui,sans-serif"; ctx.fillText("GROUNDS OPEN",b.x,y-36); }
   if (S.hover===b.id){ ctx.strokeStyle="#ffd60a"; ctx.lineWidth=3; ctx.strokeRect(x-3,y-27,b.w+6,b.h+30); }
@@ -2459,21 +2658,17 @@ function renderHub(){
     const dw=iw*s, dh=ih*s;
     ctx.drawImage(galBgImg,(W-dw)/2,(H-dh)/2,dw,dh);
   } else {
-    const minuteKey=Math.floor(Date.now()/60000);
-    if (minuteKey!==bgKey){ bgKey=minuteKey; renderBg(); }
-    const bs=Math.max(W/1920,H/1080);
-    ctx.drawImage(bgCan,(W-1920*bs)/2,(H-1080*bs)/2,1920*bs,1080*bs);
+    drawXmasBg();
   }
   ctx.fillStyle="rgba(0,0,0,.2)"; ctx.fillRect(0,0,W,H);
+  drawXmasText();
 
   const tsize=Math.min(72,W*0.07);
   ctx.textAlign="center"; ctx.textBaseline="middle";
   ctx.font=`900 ${tsize}px system-ui,sans-serif`;
   const tg=ctx.createLinearGradient(W*0.3,0,W*0.7,0);
   tg.addColorStop(0,"#ff3b30"); tg.addColorStop(1,"#ffd60a");
-  ctx.fillStyle=tg; ctx.fillText("APEX RUSH",W/2,H*0.08);
   ctx.font="14px system-ui,sans-serif"; ctx.fillStyle="#9aa4b8";
-  ctx.fillText(T("tag"),W/2,H*0.08+tsize*0.55);
 
   // main road from the entrance down into the grid
   const ent=L.bld[0];
@@ -2546,7 +2741,8 @@ cv.addEventListener("click",e=>{
     saveGame();
   }
   else if (h.id==="arcade") openArcade();
-  else if (h.id==="gallery") openGallery();
+  else if (h.id==="gallery") openTree();
+  else if (h.id==="snowy") openSnowy();
   else if (h.id==="ground"){ openEntrance(); }
   else if (h.id==="garage") openGarage();
   else if (h.id==="workshop") openWorkshop();
@@ -2659,7 +2855,7 @@ function drawCarTex(cv2,C){
 }
 function openShop(){ shopPage=0; refreshShop(); setMode("shop"); }
 function refreshShop(){
-  const list=CARS.filter(c=>!garage.cars[c.id]), per=12, pages=Math.max(1,Math.ceil(list.length/per));
+  const list=CARS.filter(c=>!garage.cars[c.id]&&!c.xmas), per=12, pages=Math.max(1,Math.ceil(list.length/per));
   shopPage=clamp(shopPage,0,pages-1);
   $("shopInfo").innerHTML=`<div class="kv"><span>Credits</span><span>💰 ${garage.credits}</span></div><div class="kv"><span>Cars for sale</span><span>${list.length}</span></div>`;
   $("shopPage").textContent=`Page ${shopPage+1} / ${pages}`;
@@ -2757,7 +2953,7 @@ function refreshDealer(){
 }
 function buyCrate(C){
   if (garage.credits<C.price){ toast("Not enough credits",`A crate costs ${C.price}`); return; }
-  const unowned=CARS.filter(c=>!garage.cars[c.id]);
+  const unowned=CARS.filter(c=>!garage.cars[c.id]&&!c.xmas);
   if (!unowned.length){ toast("Collection complete!","You own all 500 cars"); return; }
   garage.credits-=C.price; garage.stats.crates++; sfx("crate");
   const accept=C.accept;
@@ -2890,13 +3086,13 @@ $("closePanel").onclick=()=>setMode("hub");
 $("resumeBtn").onclick=()=>setMode(S.pauseFrom||"race");
 $("specPrev").onclick=()=>cycleSpec(-1);
 $("specNext").onclick=()=>cycleSpec(1);
-$("specSkip").onclick=()=>finishRace();
 $("restartBtn").onclick=startRace;
 $("toHubBtn").onclick=()=>setMode("hub");
 
 /* ---------- Settings ---------- */
 function applyPixel(){
-  document.body.classList.toggle("pixel",!!garage.pixel);
+  garage.pixel=false; // Pixel GUI option removed
+  document.body.classList.toggle("pixel",false);
   pixelMode=!!garage.pixel;
   resize();
 }
@@ -2905,13 +3101,11 @@ function refreshSettings(){
   $("sNameL").textContent=T("name");
   $("sLangL").textContent=T("lang");
   $("sFpsL").textContent=T("fps");
-  $("sPixL").textContent=T("pix");
   $("sGiftL").textContent=T("gift");
   $("giftBtn").textContent=T("redeem");
   $("sBack").textContent=T("back");
   $("resetBtn").textContent=T("reset");
   $("fpsToggle").textContent=garage.fpsOn?T("on"):T("off");
-  $("pixToggle").textContent=garage.pixel?T("on"):T("off");
   $("sndToggle").textContent=garage.sound!==false?T("on"):T("off");
   $("mapToggle").textContent=garage.minimap!==false?T("on"):T("off");
   $("sMapL").textContent=T("minimap"); $("sLhL").textContent=T("lefthand"); $("sFlyL").textContent=T("flight"); $("sSndL").textContent=T("sound");
@@ -2938,7 +3132,6 @@ $("nameIn").addEventListener("input",e=>{
 });
 $("wheelToggle").onclick=()=>{ garage.wheel = garage.wheel===false; syncSwitches(); saveGame(); if (sfxOn) sfx("click"); };
 $("fpsToggle").onclick=()=>{ garage.fpsOn=!garage.fpsOn; fpsOn=garage.fpsOn; refreshSettings(); saveGame(); };
-$("pixToggle").onclick=()=>{ garage.pixel=!garage.pixel; applyPixel(); refreshSettings(); saveGame(); };
 $("sndToggle").onclick=()=>{ garage.sound=garage.sound===false; sfxOn=garage.sound!==false; refreshSettings(); saveGame(); if (sfxOn) sfx("click"); };
 function applyLeftHand(){ document.body.classList.toggle("lefthand",!!garage.leftHand); }
 $("lhToggle").onclick=()=>{ garage.leftHand=!garage.leftHand; applyLeftHand(); refreshSettings(); saveGame(); };
@@ -3031,7 +3224,7 @@ function finishWelcome(){
 
 /* ---------- Sliding switches follow their settings ---------- */
 function syncSwitches(){
-  const map={wheelToggle:garage.wheel!==false, fpsToggle:garage.fpsOn, pixToggle:garage.pixel, sndToggle:garage.sound!==false, mapToggle:garage.minimap!==false,
+  const map={wheelToggle:garage.wheel!==false, fpsToggle:garage.fpsOn, sndToggle:garage.sound!==false, mapToggle:garage.minimap!==false,
     lhToggle:garage.leftHand, flyToggle:garage.flightOn!==false, fbSound:garage.sound!==false};
   for (const id in map){ const el=document.getElementById(id); if (el) el.classList.toggle("on",!!map[id]); }
 }
@@ -3111,12 +3304,14 @@ buildMusicUI();
 buildArcadeUI();
 arcBind();
 refreshSettings();
+xmasBind();
 installCloseX();
 setInterval(saveGame,3000);
 addEventListener("beforeunload",saveGame);
 if (!hadSave){ refreshWelcome(); showWelcStep(1); }
 i18nStart();
 setMode(hadSave?"hub":"welcome");
+setTimeout(xmasNotice,400);
 requestAnimationFrame(frame);
 })();
 </script>
