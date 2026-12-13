@@ -1476,7 +1476,7 @@ const SNOW_TYPES=[
 const SNOW={on:false,raf:0,spawn:0,items:[]};
 function ensureXmas(){ garage.gifts=garage.gifts||0; garage.tree=garage.tree||{light:0,orn:0,star:0}; }
 const treeFilled=()=>garage.tree.light+garage.tree.orn+garage.tree.star;
-const treePct=()=>Math.round(treeFilled()/TREE_SLOTS*100);
+const treePct=()=>Math.min(100,Math.round(treeFilled()/TREE_SLOTS*100));
 function grantSnowmanCar(){ if (!garage.cars[499]) garage.cars[499]={hp:100,parts:freshParts(),broken:false,recoverAt:null}; }
 function xmasNotice(){
   ensureXmas();
@@ -1491,8 +1491,7 @@ function xmasNotice(){
 function openPoster(){ renderTree("posterCv"); setMode("xmasPoster"); }
 function buyDeco(kind){
   ensureXmas();
-  const cost={light:1,orn:10,star:5000}[kind], max={light:TREE_LIGHTS,orn:TREE_ORN,star:1}[kind];
-  if (garage.tree[kind]>=max){ toast("Already decorated","No more slots for this decoration"); return; }
+  const cost={light:1,orn:10,star:5000}[kind];
   if (garage.gifts<cost){ toast("Not enough gifts",`This costs ${cost} 🎁`); return; }
   garage.gifts-=cost; garage.tree[kind]++;
   sfx("buy");
